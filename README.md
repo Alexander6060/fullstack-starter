@@ -1,6 +1,12 @@
 # Fullstack Starter
 
-A full stack web app starter that's used for scafolding
+A GitHub template for full-stack TypeScript apps.
+
+## Create a project
+
+[Use this template](https://github.com/Alexander6060/fullstack-starter/generate) to create a repository, then clone your new repository and open its directory.
+
+Or use the GitHub CLI to create a private repository and clone it in one step. Replace `my-new-app` with your project name.
 
 ```sh
 gh repo create my-new-app \
@@ -8,7 +14,6 @@ gh repo create my-new-app \
   --private --clone
 
 cd my-new-app
-bun install
 ```
 
 ## Tech Stack
@@ -27,9 +32,9 @@ The following tech stack is used:
 
 Install Node.js 22.18+ on the 22.x line, Bun 1.4.0 and Docker with Compose. If you use nvm, run `nvm install` in the project root to select the version from `.nvmrc`.
 
+From the root of your new repository, run the following commands.
+
 ```sh
-git clone https://github.com/Alexander6060/fullstack-starter.git
-cd fullstack-starter
 cp apps/api/.env.example apps/api/.env
 bun install --frozen-lockfile
 bun run db:up
