@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 130" fill="#1549b6">
+  <rect x="3" y="3" width="104" height="124" fill="#eef2ff" stroke="#1549b6" stroke-width="5" stroke-dasharray="4 4"/>
+  <path d="M10 10H100V120H10Z"/>
+  <path d="M14 14H96V94H14Z" fill="#becfff"/>
+  <circle cx="71" cy="38" r="14" fill="#fff7df"/>
+  <path d="M14 80 49 32 77 72 85 58 96 70V94H14Z"/>
+  <path fill="#fff7df" d="M35 52 49 32 63 52 51 45 48 53 44 46Z"/>
+  <path d="M14 84Q46 51 96 88V94H14Z" fill="#809eea"/>
+  <path d="M14 89Q60 68 96 84V94H14Z" fill="#fff7df"/>
+  <text x="55" y="112" fill="#fff7df" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="2">AIR MAIL</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "extends": "@starter/tsconfig/base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "rewriteRelativeImportExtensions": true,
+    "types": ["node"]
+  },
+  "include": ["src", "test", "prisma.config.ts"]
+}

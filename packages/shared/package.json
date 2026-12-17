@@ -1,0 +1,6 @@
+{
+  "name": "@starter/shared",
+  "private": true,
+  "type": "module",
+  "types": "./index.ts"
+}

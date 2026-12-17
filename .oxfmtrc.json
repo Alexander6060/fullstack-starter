@@ -1,0 +1,3 @@
+{
+  "ignorePatterns": ["**/dist/**", "apps/api/src/prisma/generated/**", "apps/api/migrations/**"]
+}

@@ -1,0 +1,3 @@
+bun.lock linguist-generated
+apps/api/src/prisma/generated/** linguist-generated
+apps/api/migrations/snapshots/** linguist-generated
