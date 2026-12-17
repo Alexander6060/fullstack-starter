@@ -1,12 +1,28 @@
 # Fullstack Starter
 
-[![CI](https://github.com/Alexander6060/fullstack-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexander6060/fullstack-starter/actions/workflows/ci.yml)
+A full stack web app starter that's used for scafolding
 
-A small TypeScript monorepo with a working guestbook. React sends notes through Vite’s development proxy to Fastify. The API validates each request and uses Prisma 8 to store the latest entries in PostgreSQL.
+```sh
+gh repo create my-new-app \
+  --template Alexander6060/fullstack-starter \
+  --private --clone
 
-Bun manages workspaces, dependencies and scripts. Node.js runs Fastify, Vite and the test suites. Prisma 8 is pinned to release candidates, with the generated contract and initial migration checked in.
+cd my-new-app
+bun install
+```
 
-## Run locally
+## Tech Stack
+
+The following tech stack is used: 
+- Bun workspaces
+- Fastify
+- React + Vite
+- Prisma 8 + PostgreSQL
+- Docker Compose
+- Oxlint + Oxfmt
+- GitHub Actions CI
+
+## Run this locally 
 
 Install Node.js 22.18+ on the 22.x line, Bun 1.4.0 and Docker with Compose. If you use nvm, run `nvm install` in the project root to select the version from `.nvmrc`.
 
@@ -20,21 +36,9 @@ bun run db:migrate
 bun run dev
 ```
 
-Open [the guestbook](http://localhost:5173) and post a note. Fastify listens at [127.0.0.1:3000](http://127.0.0.1:3000/api/health). Docker Compose runs PostgreSQL 18 on loopback port 55432. The example credentials are for local development only.
-
-Stop the development servers with Ctrl+C. Run `bun run db:down` to stop PostgreSQL and retain the data volume.
-
-## Try the API
-
-```sh
-curl http://127.0.0.1:3000/api/health
-curl -X POST http://127.0.0.1:3000/api/entries \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"Ada","message":"Hello from the terminal!"}'
-curl http://127.0.0.1:3000/api/entries
-```
-
-POST returns the saved note with a UUID and timestamp (201). Both fields are required. Names can contain up to 40 characters and messages up to 280. Invalid input returns 400. GET returns up to 20 notes, newest first.
+Frontend Runs at: http://localhost:5173
+Fastify listens at http://localhost:3000
+Docker Compose runs PostgreSQL 18 on loopback port 55432
 
 ## Project layout
 
