@@ -23,7 +23,7 @@
     "check": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run build"
   },
   "devDependencies": {
-    "@types/node": "22",
+    "@types/node": "26",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "typescript": "7"
