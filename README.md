@@ -80,6 +80,10 @@ bun run db:verify
 
 ## CI and dependency updates
 
-[GitHub Actions](.github/workflows/ci.yml) runs on pull requests and pushes to main with read-only repository access. It installs the frozen lockfile, checks for high and critical advisories, verifies the generated contract, migrates a fresh PostgreSQL database and runs `bun run check`.
+[GitHub Actions](.github/workflows/ci.yml) runs on pull requests and pushes to main. The read-only `verify` job installs the frozen lockfile, checks for high and critical advisories, verifies the generated contract, migrates a fresh PostgreSQL database and runs `bun run check`.
 
-[Dependabot](.github/dependabot.yml) opens weekly update PRs for Bun dependencies, GitHub Actions and the Compose image. Related Prisma and React packages are grouped. Updates run through CI and remain open for review before merging. The root override keeps the Prisma CLI’s transitive `tar` dependency on a patched version. Revisit it when the upstream dependency supports version 8.
+[Dependabot](.github/dependabot.yml) opens weekly update PRs for Bun dependencies, GitHub Actions and the Compose image. Related Prisma and React packages are grouped. After `verify` passes, a separate job automatically squash-merges single-commit Dependabot PRs to main when every update is a minor or patch release. Major upgrades, unclassified updates and PRs with extra commits stay open for review.
+
+The merge job checks the Dependabot signature and requires the PR head to match the tested commit. It uses GitHub’s built-in token and requires squash merging to be enabled.
+
+The root override keeps the Prisma CLI’s transitive `tar` dependency on a patched version. Revisit it when the upstream dependency supports version 8.
