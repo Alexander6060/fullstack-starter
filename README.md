@@ -13,7 +13,8 @@ bun install
 
 ## Tech Stack
 
-The following tech stack is used: 
+The following tech stack is used:
+
 - Bun workspaces
 - Fastify
 - React + Vite
@@ -22,7 +23,7 @@ The following tech stack is used:
 - Oxlint + Oxfmt
 - GitHub Actions CI
 
-## Run this locally 
+## Run this locally
 
 Install Node.js 22.18+ on the 22.x line, Bun 1.4.0 and Docker with Compose. If you use nvm, run `nvm install` in the project root to select the version from `.nvmrc`.
 
