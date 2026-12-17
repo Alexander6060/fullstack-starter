@@ -35,16 +35,24 @@ Install Node.js 22.18+ on the 22.x line, Bun 1.4.0 and Docker with Compose. If y
 From the root of your new repository, run the following commands.
 
 ```sh
-cp apps/api/.env.example apps/api/.env
 bun install --frozen-lockfile
-bun run db:up
-bun run db:migrate
 bun run dev
 ```
 
-Frontend Runs at: http://localhost:5173
-Fastify listens at http://localhost:3000
-Docker Compose runs PostgreSQL 18 on loopback port 55432
+The dev script starts PostgreSQL, generates the Prisma contract, applies migrations, then starts [Fastify](http://127.0.0.1:3000/api/health) and [the guestbook](http://localhost:5173). Press Ctrl+C to stop both apps and Docker Compose. The database volume persists.
+
+### Database configuration
+
+[compose.yaml](compose.yaml) defines the local credentials, database and published port. The project name defaults to the root package name. Choose a unique lowercase name before first startup or set `COMPOSE_PROJECT_NAME` in your shell. Use the same name for every command in a session.
+
+The root scripts read the resolved Compose configuration and pass `DATABASE_URL` to the apps and Prisma in memory. No local `.env` file is needed. The full `bun run dev` command always targets local Compose. For an external database, export `DATABASE_URL` in your shell and run `bun run dev:apps`. Run `bun run db:migrate` separately if you intend to migrate that database.
+
+PostgreSQL applies initialization settings only to new volumes. If you used an earlier version of this starter with a database named `starter`, you can keep it and create the new project database alongside it. Run these commands once with the default project name and unchanged credentials.
+
+```sh
+bun run db:up
+bash scripts/with-db.sh docker compose exec postgres sh -c 'createdb -U "$POSTGRES_USER" "$POSTGRES_DB"'
+```
 
 ## Project layout
 
@@ -57,7 +65,7 @@ Docker Compose runs PostgreSQL 18 on loopback port 55432
 
 ## Development
 
-Run these commands from the root. Use a local development database for tests. The API suite inserts a note and removes it after the test.
+Run these commands from the root. To run tests without the dev servers, start PostgreSQL with `bun run db:up` and apply migrations with `bun run db:migrate`. Stop it afterward with `bun run db:down`. Use a local development database for tests. The API suite inserts a note and removes it after the test.
 
 | Command                          | What it does                                                                             |
 | -------------------------------- | ---------------------------------------------------------------------------------------- |

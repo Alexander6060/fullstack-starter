@@ -32,7 +32,6 @@ jobs:
       - run: bun audit --audit-level=high
       - name: Verify generated Prisma files
         run: |
-          cp apps/api/.env.example apps/api/.env
           bun run db:generate
           git diff --exit-code -- apps/api/src/prisma/generated
       - name: Apply migrations to a fresh PostgreSQL database

@@ -4,13 +4,13 @@ services:
     environment:
       POSTGRES_USER: starter
       POSTGRES_PASSWORD: starter
-      POSTGRES_DB: starter
+      POSTGRES_DB: ${COMPOSE_PROJECT_NAME}
     ports:
       - "127.0.0.1:55432:5432"
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U starter -d starter"]
+      test: ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 2s
       timeout: 3s
       retries: 20
