@@ -18,6 +18,6 @@
   },
   "devDependencies": {
     "@starter/tsconfig": "workspace:*",
-    "prisma": "8.0.0-rc.43"
+    "prisma": "8.0.0-rc.45"
   }
 }
